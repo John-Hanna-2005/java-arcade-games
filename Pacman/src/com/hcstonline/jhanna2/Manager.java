@@ -40,7 +40,7 @@ public class Manager
         try 
         {
             Class currClass = this.getClass();
-            URL fileURL = new URL(currClass.getResource("TileMap.class"), file);
+            URL fileURL = new URL(currClass.getResource("Tilemap.class"), file);
             sound = AudioSystem.getAudioInputStream(fileURL);
             Clip clip = AudioSystem.getClip();
             clip.open(sound);
