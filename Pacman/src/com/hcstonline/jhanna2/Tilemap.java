@@ -28,11 +28,10 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 	private final int tileSize = 36;
 
 	private Image jailcell;
-	private Image rat;
+	private Image powerPellet;
 	private Image pellet;
-	private Image chair;
-	private Image john;
-	private Image will;
+	private Image healthIcon;
+	private Image progressIcon;
 	private Image title;
 	private JButton startBtn;
 
@@ -46,10 +45,10 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 	private final int speed = 2;
 	private int lives;
 	public int score;
-	private int johnSpeed;
-	private double willSpeed;
-	private int willY;
-	private int johnY;
+	private int healthSpeed;
+	private double progressSpeed;
+	private int progressY;
+	private int healthY;
 	private int dist;
 	
 	private Pac player;
@@ -64,7 +63,7 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 	
 	// 0 = pellet
 	// 1 = wall
-	// 2 = rat
+	// 2 = power pellet
 	// 4 = pacman
 	// 5 = blank
 	// 6 = enemy
@@ -100,11 +99,10 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 		
 		
 		this.jailcell = i.getImageResources("../../../../Resources/jailcell.jpg");
-		this.rat = i.getImageResources("../../../../Resources/rat.png");
+		this.powerPellet = i.getImageResources("../../../../Resources/power_pellet.png");
 		this.pellet = i.getImageResources("../../../../Resources/pellet1.png");
-		this.chair = i.getImageResources("../../../../Resources/chair.jpg");
-		this.john = i.getImageResources("../../../../Resources/john.png");
-		this.will = i.getImageResources("../../../../Resources/will.png");
+		this.healthIcon = i.getImageResources("../../../../Resources/health_icon.png");
+		this.progressIcon = i.getImageResources("../../../../Resources/progress_icon.png");
 		this.title = i.getImageResources("../../../../Resources/title.png");
 		
 		player = getPacman(speed);
@@ -119,11 +117,11 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 		lives = 100;
 		score = 0;
 		dist = 300;
-		willSpeed = dist/dotsLeft() + 1;
-		johnSpeed = 400/lives;
+		progressSpeed = dist/dotsLeft() + 1;
+		healthSpeed = 400/lives;
 		
-		willY = 600;
-		johnY = 600;
+		progressY = 600;
+		healthY = 600;
 		
 		clock = new Timer(1000 / FPS, this);
 		clock.start();
@@ -145,7 +143,6 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 			
 			
 			drawMap(g);
-			drawChair(g);
 			if(!gameOver || !gameWin)
 			{
 				player.move(gamePaused);
@@ -159,8 +156,8 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 				}
 				player.eatGhost(enemiesList, player);
 				minusLife();
-				drawJohn(g);
-				drawWill(g);
+				drawHealth(g);
+				drawProgress(g);
 			}
 			drawEnemies(g);
 			checkGameOver();
@@ -192,9 +189,6 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 			g.setColor(new Color(144, 255, 140));
 			g.fillRect(0, 0, 1400, 800);
 			g.drawImage(title, 100, 0, this);
-			g.setFont(new Font(font, Font.BOLD, 50));
-			g.setColor(new Color(4, 100, 0));
-			g.drawString("The Green Mile Edition", 400, 450);
 			g.setFont(new Font(font, Font.BOLD, 30));
 			g.setColor(new Color(140, 9, 0));
 		}
@@ -228,7 +222,7 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 			{
 				i.playSound("../../../../Resources/bonk.wav");
 				lives--;
-				johnY -= johnSpeed;
+				healthY -= healthSpeed;
 			}
 		}
 	}
@@ -299,7 +293,7 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 				}
 				else if(tile == 2)
 				{
-					drawRat(g, r, c, tileSize);
+					drawPowerPellet(g, r, c, tileSize);
 				}
 			}
 		}
@@ -316,28 +310,23 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 		g.drawImage(pellet, row * tileSize + 190, col * tileSize + 82, this);
 	}
 	
-	public void drawRat(Graphics g, int row, int col, int tileSize)
+	public void drawPowerPellet(Graphics g, int row, int col, int tileSize)
 	{
-		g.drawImage(rat, row * tileSize + 184, col * tileSize + 76, this);
+		g.drawImage(powerPellet, row * tileSize + 184, col * tileSize + 76, this);
 	}
 	
-	public void drawChair(Graphics g)
-	{
-		g.drawImage(chair, 1000, 80, this);
-	}
-
-	public void drawWill(Graphics g)
+	public void drawProgress(Graphics g)
 	{
 		g.setColor(new Color(3, 99, 0));
-		g.fillRect(950, willY + 90, 135, 600-willY);
-		g.drawImage(will, 950, willY, this);
+		g.fillRect(950, progressY + 90, 135, 600-progressY);
+		g.drawImage(progressIcon, 950, progressY, this);
 	}
 	
-	public void drawJohn(Graphics g)
+	public void drawHealth(Graphics g)
 	{
 		g.setColor(new Color(196, 26, 26));
-		g.fillRect(1165, johnY + 90, 125, 600-johnY);
-		g.drawImage(john, 1150, johnY, this);
+		g.fillRect(1165, healthY + 90, 125, 600-healthY);
+		g.drawImage(healthIcon, 1150, healthY, this);
 	}
 	
 	
@@ -453,7 +442,7 @@ public class Tilemap extends JPanel implements KeyListener, ActionListener, Mous
 		if(map[row][col] == 0)
 		{
 			map[row][col] = 5;
-			willY-= willSpeed;
+			progressY-= progressSpeed;
 			score += 2;
 			return true;
 		}

@@ -23,6 +23,7 @@ public class Enemy
 	private boolean flashing;
 	private long flashTime;
 	
+	private final String[] ghostColors = new String[] {"red", "pink", "cyan", "orange", "green"};
 	private String[] movingDirections = new String[] {"up","down","left","right"};
 	
 	public Enemy(int x, int y, int tileSize, int speed, int count, Tilemap map)
@@ -46,36 +47,9 @@ public class Enemy
 	
 	public void loadEnemies(int count)
 	{
-		switch(count)
-		{
-			case 0:
-				normalEnemy = i.getImageResources("../../../../Resources/paul.png");
-				scaredEnemy = i.getImageResources("../../../../Resources/paul_s.png");
-				scaredEnemy1 = i.getImageResources("../../../../Resources/paul_s1.png");
-				break;
-			case 1:
-				normalEnemy = i.getImageResources("../../../../Resources/del.png");
-				scaredEnemy = i.getImageResources("../../../../Resources/del_s.png");
-				scaredEnemy1 = i.getImageResources("../../../../Resources/del_s1.png");
-				break;
-			case 2:
-				normalEnemy = i.getImageResources("../../../../Resources/hal.png");
-				scaredEnemy = i.getImageResources("../../../../Resources/hal_s.png");
-				scaredEnemy1 = i.getImageResources("../../../../Resources/hal_s1.png");
-				break;
-			case 3:
-				normalEnemy = i.getImageResources("../../../../Resources/brutal.png");
-				scaredEnemy = i.getImageResources("../../../../Resources/brutal_s.png");
-				scaredEnemy1 = i.getImageResources("../../../../Resources/brutal_s1.png");
-				break;
-			case 4:
-				normalEnemy = i.getImageResources("../../../../Resources/percy.png");
-				scaredEnemy = i.getImageResources("../../../../Resources/percy_s.png");
-				scaredEnemy1 = i.getImageResources("../../../../Resources/percy_s1.png");
-				break;
-		}
-		
-		
+		normalEnemy = i.getImageResources("../../../../Resources/ghost_" + ghostColors[count] + ".png");
+		scaredEnemy = i.getImageResources("../../../../Resources/ghost_scared.png");
+		scaredEnemy1 = i.getImageResources("../../../../Resources/ghost_scared_flash.png");
 		this.speed = 2;
 	}
 	

@@ -8,7 +8,7 @@ public class Pacman
 	{
 		JFrame frame = new JFrame();
 		frame.add(new Tilemap(frame));
-		frame.setTitle("The Green Mile Pacman");
+		frame.setTitle("Pacman");
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.pack();
 		frame.setResizable(false);

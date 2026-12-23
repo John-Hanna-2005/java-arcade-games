@@ -22,4 +22,4 @@ Use the same steps for the other two with their own folder and main class. Compi
 
 ## Credits
 
-Tetris follows [Jan Bodnar's ZetCode tutorial](https://zetcode.com/). It was a learning exercise, not an original design. Flappy Bird and Pacman are fan recreations, and their characters and artwork belong to their owners.
+Tetris follows [Jan Bodnar's ZetCode tutorial](https://zetcode.com/). It was a learning exercise, not an original design. Flappy Bird and Pacman are fan recreations. The Pacman ghosts and icons are original drawings. The Pac-Man logo, the Flappy Bird artwork and both sets of characters belong to their owners.
